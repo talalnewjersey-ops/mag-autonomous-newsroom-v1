@@ -1,34 +1,44 @@
 # Rapport d'audit AdSense — 2026-12-16
 
-**Evaluation automatique : PRESQUE PRET**
+**Evaluation automatique : PRET (a confirmer manuellement)**
 
 > Rapport genere automatiquement en LECTURE SEULE via l'API REST WordPress. Aucune modification n'a ete effectuee sur le site. Validation humaine requise avant toute correction (Bloc 2 / Bloc 3).
 
-## Resume — P0: 0 | P1: 5 | P2: 0
+## Resume — P0: 0 | P1: 0 | P2: 0
 
 ### P0 — Urgent
 - Aucun
 
 ### P1 — A traiter
-- Lien mort actif : best-us-banks-for-foreigners-2026-guide
-- taxes-for-new-immigrants-to-the-usa-2026 (NEXUS-14 — a verifier)
-- how-to-build-credit-in-usa-without-ssn (NEXUS-14 — a verifier)
-- open-bank-account-newcomer-usa-2026 (NEXUS-14 — a verifier)
-- us-expat-tax-filing-guide-2026 (NEXUS-14 — a verifier)
+- Aucun
 
 ### P2 — A surveiller
 - Aucun
 
 ## Detail Phase 0 — Site
 ```json
-{}
+{
+  "site_name": "Money Abroad Guide",
+  "site_url": "https://moneyabroadguide.com",
+  "description": "Educational personal finance blog for expats in the USA and Canada. Learn banking, taxes, credit, budgeting, and smart money management.",
+  "note": "Liste des plugins actifs non accessible via REST API standard. A verifier manuellement (wp-admin > Plugins) si necessaire."
+}
 ```
 
 ## Detail Phase 1 — Article USA (best-banks-newcomers-usa-2026)
 ```json
 {
-  "status": "INTROUVABLE",
-  "slug": "best-banks-newcomers-usa-2026"
+  "post_id": 47409,
+  "status": "publish",
+  "modified": "2026-11-22T01:59:06",
+  "word_count": 6377,
+  "h1_count": 0,
+  "h2_count": 13,
+  "h3_count": 36,
+  "table_count": 2,
+  "link_count": 80,
+  "suspicious_phrases_found": [],
+  "internal_leak_markers": []
 }
 ```
 
@@ -36,8 +46,8 @@
 ```json
 {
   "dead_url": "https://moneyabroadguide.com/best-us-banks-for-foreigners-2026-guide/",
-  "http_status": null,
-  "still_broken": "inconnu",
+  "http_status": 200,
+  "still_broken": false,
   "referencing_posts": []
 }
 ```
@@ -48,7 +58,12 @@
   "pages": [
     {
       "slug": "best-banks-newcomers-canada-2026",
-      "status": "INTROUVABLE"
+      "post_id": 49734,
+      "status": "publish",
+      "title": "Best Banks for Newcomers to Canada (2026): Offers Compared",
+      "word_count": 4323,
+      "h2_count": 19,
+      "table_count": 2
     },
     {
       "slug": "best-banks-newcomers-canada",
@@ -60,10 +75,23 @@
     },
     {
       "slug": "rbc-vs-scotiabank-vs-td-newcomers-canada-2026",
-      "status": "INTROUVABLE"
+      "post_id": 47765,
+      "status": "publish",
+      "title": "RBC vs Scotiabank vs TD for Newcomers Canada 2026: Which Big Bank Wins?",
+      "word_count": 2272,
+      "h2_count": 10,
+      "table_count": 2
     }
   ],
-  "similarities": []
+  "similarities": [
+    {
+      "pair": [
+        "best-banks-newcomers-canada-2026",
+        "rbc-vs-scotiabank-vs-td-newcomers-canada-2026"
+      ],
+      "jaccard_similarity": 0.248
+    }
+  ]
 }
 ```
 
@@ -72,55 +100,52 @@
 [
   {
     "slug": "taxes-for-new-immigrants-to-the-usa-2026",
-    "status": "INTROUVABLE",
-    "severity": "P1"
+    "post_id": 47692,
+    "word_count": 2760,
+    "h1_count": 0,
+    "suspicious_phrases_found": [],
+    "internal_leak_markers": [],
+    "severity": "P2"
   },
   {
     "slug": "how-to-build-credit-in-usa-without-ssn",
-    "status": "INTROUVABLE",
-    "severity": "P1"
+    "post_id": 47152,
+    "word_count": 7688,
+    "h1_count": 0,
+    "suspicious_phrases_found": [],
+    "internal_leak_markers": [],
+    "severity": "P2"
   },
   {
     "slug": "open-bank-account-newcomer-usa-2026",
-    "status": "INTROUVABLE",
-    "severity": "P1"
+    "post_id": 46779,
+    "word_count": 5925,
+    "h1_count": 0,
+    "suspicious_phrases_found": [],
+    "internal_leak_markers": [],
+    "severity": "P2"
   },
   {
     "slug": "us-expat-tax-filing-guide-2026",
-    "status": "INTROUVABLE",
-    "severity": "P1"
+    "post_id": 46817,
+    "word_count": 885,
+    "h1_count": 0,
+    "suspicious_phrases_found": [],
+    "internal_leak_markers": [],
+    "severity": "P2"
   }
 ]
 ```
 
-## Detail Phase 5 — Audit global (0 posts scannes)
+## Detail Phase 5 — Audit global (56 posts scannes)
 ```json
 {
-  "total_posts_scanned": 0,
+  "total_posts_scanned": 56,
   "weak_pages": [],
   "internal_leak_pages": [],
   "suspicious_claim_pages": []
 }
 ```
-
-## Erreurs rencontrees pendant l'audit
-- phase0: HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab62250>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(best-banks-newcomers-usa-2026): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=best-banks-newcomers-usa-2026 (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab63290>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- phase2 curl: HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /best-us-banks-for-foreigners-2026-guide/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab78250>, 'Connection to moneyabroadguide.com timed out. (connect timeout=15)'))
-- phase2 search: HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?search=best-us-banks-for-foreigners-2026-guide&per_page=50 (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab62850>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(best-banks-newcomers-canada-2026): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=best-banks-newcomers-canada-2026 (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab62590>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(best-banks-newcomers-canada): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=best-banks-newcomers-canada (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab78410>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(best-newcomer-bank-accounts-in-canada-complete-guide-for-canada-immigrants-2026): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=best-newcomer-bank-accounts-in-canada-complete-guide-for-canada-immigrants-2026 (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab79650>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(rbc-vs-scotiabank-vs-td-newcomers-canada-2026): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=rbc-vs-scotiabank-vs-td-newcomers-canada-2026 (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab7a590>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(best-banks-newcomers-canada-2026): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=best-banks-newcomers-canada-2026 (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab7b310>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(best-banks-newcomers-canada): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=best-banks-newcomers-canada (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab84110>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(best-newcomer-bank-accounts-in-canada-complete-guide-for-canada-immigrants-2026): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=best-newcomer-bank-accounts-in-canada-complete-guide-for-canada-immigrants-2026 (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab84f10>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(rbc-vs-scotiabank-vs-td-newcomers-canada-2026): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=rbc-vs-scotiabank-vs-td-newcomers-canada-2026 (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab85650>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(taxes-for-new-immigrants-to-the-usa-2026): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=taxes-for-new-immigrants-to-the-usa-2026 (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab86e90>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(how-to-build-credit-in-usa-without-ssn): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=how-to-build-credit-in-usa-without-ssn (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab87e10>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(open-bank-account-newcomer-usa-2026): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=open-bank-account-newcomer-usa-2026 (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab9cdd0>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- find_post_by_slug(us-expat-tax-filing-guide-2026): HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?slug=us-expat-tax-filing-guide-2026 (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab87490>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
-- all_posts page 1: HTTPSConnectionPool(host='moneyabroadguide.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=50&page=1&status=publish (Caused by ConnectTimeoutError(<HTTPSConnection(host='moneyabroadguide.com', port=443) at 0x78e7fab86950>, 'Connection to moneyabroadguide.com timed out. (connect timeout=30)'))
 
 ---
 *Prochaine etape : lire ce rapport, puis lancer le Bloc 2 (sauvegardes + corrections) en session Claude Code supervisee — ce workflow ne corrige rien automatiquement.*
